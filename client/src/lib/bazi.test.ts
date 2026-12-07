@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { calculateBazi } from "./bazi";
+import { calculateBazi, getFiveYearAdvice } from "./bazi";
 
 describe("calculateBazi", () => {
   it("calculates four pillars when time is provided", () => {
@@ -21,5 +21,14 @@ describe("calculateBazi", () => {
     const result = calculateBazi("2000-01-01", "12:00", true);
     expect(result.lacking.every((element) => result.elementCounts[element] === 0)).toBe(true);
     expect(result.pillars.every((pillar) => pillar.ganzhi.length === 2)).toBe(true);
+  });
+
+  it("creates five actionable yearly suggestions and personalizes the element note", () => {
+    const result = calculateBazi("1990-01-27", "00:00", true);
+    const advice = getFiveYearAdvice(2026, result);
+    expect(advice).toHaveLength(5);
+    expect(advice.map((item) => item.year)).toEqual([2026, 2027, 2028, 2029, 2030]);
+    expect(advice.every((item) => item.work && item.money && item.relationship && item.wellbeing)).toBe(true);
+    expect(advice.some((item) => item.theme.includes("命盤"))).toBe(true);
   });
 });
