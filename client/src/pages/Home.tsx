@@ -96,12 +96,16 @@ function Hero() {
               {g.body}
             </p>
             <div className="flex flex-wrap items-center gap-4">
-              <Link
+              <a
                 href="#divination"
+                onClick={(event) => {
+                  event.preventDefault();
+                  document.getElementById("divination")?.scrollIntoView({ behavior: "smooth", block: "start" });
+                }}
                 className="press-scale glow-pulse inline-flex items-center gap-2 rounded-full bg-primary px-8 py-3.5 text-base font-bold text-primary-foreground shadow-lg"
               >
                 選擇占卜方式 <ChevronRight className="h-4 w-4" />
-              </Link>
+              </a>
               <Link
                 href="/cards"
                 className="press-scale inline-flex items-center gap-1 rounded-full border border-primary/50 bg-[oklch(0.18_0.03_278_/_60%)] px-6 py-3.5 text-base text-gold backdrop-blur hover:bg-primary/15"
