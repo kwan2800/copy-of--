@@ -7,6 +7,7 @@ import { ThemeProvider } from "./contexts/ThemeContext";
 import Home from "./pages/Home";
 import Reading from "./pages/Reading";
 import Cards from "./pages/Cards";
+import Bazi from "./pages/Bazi";
 import { LiveReading, Shop } from "./pages/ComingSoon";
 
 function Router() {
@@ -16,6 +17,7 @@ function Router() {
       <Route path={"/"} component={Home} />
       <Route path={"/reading"} component={Reading} />
       <Route path={"/cards"} component={Cards} />
+      <Route path={"/bazi"} component={Bazi} />
       <Route path={"/live"} component={LiveReading} />
       <Route path={"/shop"} component={Shop} />
       <Route path={"/404"} component={NotFound} />

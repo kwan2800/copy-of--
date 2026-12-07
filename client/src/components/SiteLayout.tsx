@@ -8,6 +8,7 @@ const NAV = [
   { href: "/", label: "首頁" },
   { href: "/reading", label: "線上占卜" },
   { href: "/cards", label: "牌意圖鑑" },
+  { href: "/bazi", label: "八字五行" },
   { href: "/live", label: "真人占卜" },
   { href: "/shop", label: "商品" },
 ];
@@ -110,4 +111,3 @@ export function SiteFooter() {
     </footer>
   );
 }
-
