@@ -29,6 +29,9 @@ describe("calculateBazi", () => {
     expect(advice).toHaveLength(5);
     expect(advice.map((item) => item.year)).toEqual([2026, 2027, 2028, 2029, 2030]);
     expect(advice.every((item) => item.work && item.money && item.relationship && item.wellbeing)).toBe(true);
-    expect(advice.some((item) => item.theme.includes("命盤"))).toBe(true);
+    expect(advice.map((item) => item.yearPillar)).toEqual(["丙午", "丁未", "戊申", "己酉", "庚戌"]);
+    expect(advice.every((item) => item.balanceNote.length > 0)).toBe(true);
+    expect(advice[0].reading).not.toBe(advice[1].reading);
+    expect(advice[2].action).not.toBe(advice[3].action);
   });
 });
