@@ -102,7 +102,7 @@ export function getFiveYearAdvice(startYear = new Date().getFullYear(), result?:
 function parseDateTime(date: string, time: string, useTime: boolean) {
   const [year, month, day] = date.split("-").map(Number);
   const [hour, minute] = (useTime ? time : "12:00").split(":").map(Number);
-  if (!year || !month || !day || Number.isNaN(hour) || Number.isNaN(minute)) {
+  if (!year || !month || !day || Number.isNaN(hour) || Number.isNaN(minute) || hour < 0 || hour > 23 || minute < 0 || minute > 59) {
     throw new Error("請輸入有效的出生日期與時間");
   }
   return { year, month, day, hour, minute };
