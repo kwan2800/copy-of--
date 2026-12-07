@@ -23,6 +23,11 @@ describe("calculateBazi", () => {
     expect(result.pillars.every((pillar) => pillar.ganzhi.length === 2)).toBe(true);
   });
 
+  it("keeps 24-hour short time input instead of interpreting it as AM/PM", () => {
+    expect(calculateBazi("1990-01-27", "01", true).input.time).toBe("01:00");
+    expect(calculateBazi("1990-01-27", "0130", true).input.time).toBe("01:30");
+  });
+
   it("creates five actionable yearly suggestions and personalizes the element note", () => {
     const result = calculateBazi("1990-01-27", "00:00", true);
     const advice = getFiveYearAdvice(2026, result);

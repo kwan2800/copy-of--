@@ -101,11 +101,13 @@ export function getFiveYearAdvice(startYear = new Date().getFullYear(), result?:
 
 function parseDateTime(date: string, time: string, useTime: boolean) {
   const [year, month, day] = date.split("-").map(Number);
-  const [hour, minute] = (useTime ? time : "12:00").split(":").map(Number);
-  if (!year || !month || !day || Number.isNaN(hour) || Number.isNaN(minute) || hour < 0 || hour > 23 || minute < 0 || minute > 59) {
+  const rawTime = useTime ? time.trim() : "12:00";
+  const normalizedTime = rawTime.includes(":") ? rawTime : rawTime.length <= 2 ? `${rawTime.padStart(2, "0")}:00` : `${rawTime.slice(0, -2).padStart(2, "0")}:${rawTime.slice(-2)}`;
+  const [hour, minute] = normalizedTime.split(":").map(Number);
+  if (!year || !month || !day || (useTime && !rawTime) || Number.isNaN(hour) || Number.isNaN(minute) || hour < 0 || hour > 23 || minute < 0 || minute > 59) {
     throw new Error("請輸入有效的出生日期與時間");
   }
-  return { year, month, day, hour, minute };
+  return { year, month, day, hour, minute, time: `${String(hour).padStart(2, "0")}:${String(minute).padStart(2, "0")}` };
 }
 
 export function calculateBazi(date: string, time: string, useTime = true): BaziResult {
@@ -141,7 +143,7 @@ export function calculateBazi(date: string, time: string, useTime = true): BaziR
   const lacking = orderedElements.filter((element) => elementCounts[element] === 0);
 
   return {
-    input: { date, time, useTime },
+    input: { date, time: parsed.time, useTime },
     solarText: `${parsed.year} 年 ${parsed.month} 月 ${parsed.day} 日 ${String(parsed.hour).padStart(2, "0")}:${String(parsed.minute).padStart(2, "0")}`,
     lunarText: lunar.toString(),
     pillars,
