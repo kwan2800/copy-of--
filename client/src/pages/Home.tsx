@@ -3,7 +3,7 @@
  * 風格:深墨藍星空 × 燭火金 × 米紙,小僧穿插引導
  */
 import { Link } from "wouter";
-import { Sparkles, Moon, Heart, ChevronRight, Sun, Sunset, Coffee, Stars } from "lucide-react";
+import { Sparkles, Moon, Heart, ChevronRight, Sun, Sunset, Coffee, Compass, ScrollText, Stars } from "lucide-react";
 import { SiteHeader, SiteFooter } from "@/components/SiteLayout";
 import { StarField } from "@/components/StarField";
 import { MonkGuide } from "@/components/MonkGuide";
@@ -30,25 +30,25 @@ const GREETINGS: Record<
     badge: "晨光初現,正是問牌的好時辰",
     icon: <Sun className="h-4 w-4" />,
     tagline: "施主,早安。",
-    body: "晨鐘剛響,小僧掃完地,正好替你抽一張牌,看看今日的風向。",
+    body: "晨鐘剛響,小僧掃完地。今日想用塔羅、八字,還是其他方式探索自己？",
   },
   afternoon: {
     badge: "日正當中,讓牌指一條路",
     icon: <Coffee className="h-4 w-4" />,
     tagline: "施主,午安。",
-    body: "日頭高掛,小僧喝完茶,替你抽一張牌,看看宇宙此刻想說什麼。",
+    body: "日頭高掛,小僧喝完茶。選一種適合此刻的占卜方式,慢慢看清方向。",
   },
   evening: {
     badge: "暮色將至,正是靜心問牌的時刻",
     icon: <Sunset className="h-4 w-4" />,
     tagline: "施主,傍晚好。",
-    body: "夕陽西下,燭火剛點上。讓小僧為你抽一張牌,看看今晚的指引。",
+    body: "夕陽西下,燭火剛點上。無論是問牌或排盤,都可以由你選擇步調。",
   },
   night: {
     badge: "夜深了,正是問牌的好時辰",
     icon: <Moon className="h-4 w-4" />,
     tagline: "施主,夜深了。",
-    body: "夜深了,萬籟俱寂。讓小僧為你抽一張牌,看看宇宙想對你說什麼。",
+    body: "夜深了,萬籟俱寂。選一個入口,讓小僧陪你整理心裡的問題。",
   },
 };
 
@@ -59,6 +59,7 @@ export default function Home() {
       <SiteHeader />
       <main className="relative pb-24 md:pb-0">
         <Hero />
+        <DivinationChoices />
         <IntroSection />
         <SpreadsSection />
         <CardsPreview />
@@ -96,10 +97,10 @@ function Hero() {
             </p>
             <div className="flex flex-wrap items-center gap-4">
               <Link
-                href="/reading"
+                href="#divination"
                 className="press-scale glow-pulse inline-flex items-center gap-2 rounded-full bg-primary px-8 py-3.5 text-base font-bold text-primary-foreground shadow-lg"
               >
-                靜心,抽牌 🙏
+                選擇占卜方式 <ChevronRight className="h-4 w-4" />
               </Link>
               <Link
                 href="/cards"
@@ -118,6 +119,36 @@ function Hero() {
               draggable={false}
             />
           </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function DivinationChoices() {
+  const choices = [
+    { href: "/reading", icon: <Sparkles className="h-7 w-7" />, label: "塔羅牌", en: "TAROT READING", desc: "適合一個當下的問題。透過抽牌，看見目前的情緒、阻力與可以採取的下一步。", action: "開始抽牌" },
+    { href: "/bazi", icon: <Compass className="h-7 w-7" />, label: "八字五行", en: "BAZI & FIVE ELEMENTS", desc: "輸入出生日期與時間，了解日主、五行分布、命盤提示及未來五年的方向。", action: "開始排盤" },
+    { href: "/live", icon: <ScrollText className="h-7 w-7" />, label: "其他占卜", en: "MORE DIVINATION", desc: "真人占卜及更多探索方式正在準備中，先看看小僧接下來會開放的新入口。", action: "查看其他方式" },
+  ];
+  return (
+    <section id="divination" className="relative scroll-mt-20 py-16 md:py-20">
+      <div className="container">
+        <div className="mx-auto mb-10 max-w-2xl text-center">
+          <p className="mb-3 text-xs tracking-[0.3em] text-gold">CHOOSE YOUR PATH</p>
+          <h2 className="font-brand text-3xl font-black md:text-4xl">今天想用哪一種<span className="text-gold-glow">方式探索</span>？</h2>
+          <p className="mt-4 leading-relaxed text-muted-foreground">不同入口，適合不同問題。你不用先知道答案，只要選一條現在走得舒服的路。</p>
+        </div>
+        <div className="grid gap-5 md:grid-cols-3">
+          {choices.map((choice, i) => (
+            <Link key={choice.href} href={choice.href} className="press-scale fade-up group flex min-h-[245px] flex-col rounded-3xl border border-primary/25 bg-card/65 p-6 backdrop-blur transition-all hover:-translate-y-1 hover:border-primary/70 hover:bg-card/85 hover:shadow-[0_0_32px_oklch(0.78_0.13_75_/_18%)]" style={{ animationDelay: `${i * 100}ms` }}>
+              <div className="mb-6 flex items-start justify-between"><span className="rounded-2xl bg-primary/15 p-3 text-gold transition-transform group-hover:scale-110">{choice.icon}</span><ChevronRight className="h-5 w-5 text-muted-foreground transition-transform group-hover:translate-x-1 group-hover:text-gold" /></div>
+              <h3 className="font-brand text-2xl font-bold">{choice.label}</h3>
+              <p className="mt-1 text-xs tracking-[0.18em] text-gold">{choice.en}</p>
+              <p className="mt-4 flex-1 text-sm leading-relaxed text-muted-foreground">{choice.desc}</p>
+              <p className="mt-5 text-sm font-semibold text-foreground group-hover:text-gold">{choice.action} <span aria-hidden="true">→</span></p>
+            </Link>
+          ))}
         </div>
       </div>
     </section>
